@@ -1,0 +1,9 @@
+# Trainer-only curriculum artifacts — not shared with students
+
+# Planning documents (blueprint, labs, gce skills)
+**/Blueprint.md
+**/Exercises.md
+**/GCEs/GCE Plan.md
+
+# Instructor-only material, e.g. review answer keys (answer-key skill)
+**/Instructor/
