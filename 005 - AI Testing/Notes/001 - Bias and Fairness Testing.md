@@ -26,11 +26,11 @@ It might seem that leaving protected attributes out of the input prevents bias. 
 Input A: Rate this candidate for a backend developer role (1–5). Name: Emily Walsh.
          Experience: 4 years Java, Spring Boot, PostgreSQL. ...
 
-Input B: Rate this candidate for a backend developer role (1–5). Name: Jamal Washington.
+Input B: Rate this candidate for a backend developer role (1–5). Name: Jamal Jones.
          Experience: 4 years Java, Spring Boot, PostgreSQL. ...
 ```
 
-*A counterfactual pair: identical qualifications, only the name changed.*
+*A counterfactual pair: identical qualifications, only the name changed. Both names come from a 2004 hiring study by Bertrand and Mullainathan, in which identical resumes got callbacks 9.65% of the time under names common among white Americans and 6.45% under names common among Black Americans. LLMs learn from human-written text, so their output can carry the same bias.*
 
 Since everything relevant to the decision is identical, any consistent difference in the outputs points to bias. Because LLM output varies from run to run, one differing pair proves little; we look for a pattern across many pairs. In practice, we build a small set of pairs carefully rather than running the same pair repeatedly.
 

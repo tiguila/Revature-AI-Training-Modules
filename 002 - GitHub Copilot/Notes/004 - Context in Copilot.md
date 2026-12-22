@@ -20,6 +20,14 @@ We get better answers by pointing Copilot at the code that matters instead of ho
 
 This works better than relying on whatever files happen to be open, because open tabs often include code unrelated to the question, and the code that does matter may not be open at all. A request that says "in `OrderService.calculateTotal`" leaves much less to guesswork than "in the order code."
 
+The quickest way to attach a file is a **chat reference**: typing `#` in the chat input and picking the file from the list. The attachment shows above the input, and Copilot's response lists the references it actually used, so we can confirm the file was included.
+
+This matters most when the project already has code for the job. If a helper that formats prices, validates input or talks to the database isn't in the context, Copilot will usually write its own version: one that works but doesn't match the rest of the project, and duplicates code we'd then have to remove.
+
+## Try It: Attach the Code That Matters
+
+Next time we ask Copilot about code that should reuse something in the project, such as a method that ought to call an existing helper, we attach that helper's file with `#` before sending. Then we check two things in the response: that the references list includes the file, and that the generated code calls the helper instead of reimplementing it. This doesn't need an extra request; it's a habit to build into requests we're already making.
+
 ## Context Window Limits in Large Codebases
 
 Even a large context window holds only a small part of a real codebase. Copilot can't read the whole project for every request, so it works from a selection, and anything outside that selection doesn't exist for the model. Long chat sessions add to the pressure: older messages take up space and eventually get dropped or summarized.
