@@ -5,7 +5,14 @@ Use these questions while you read the notes. Each one points at something worth
 ## Topic 001 - Prompt Engineering for Developers
 
 1. How does an LLM generate text, and why does that make its code plausible rather than guaranteed correct?
+- An LLM generates text using a probabilistic process called next-token prediction. It is trained on large amounts of text and code, allowing it to learn patterns and relationships between tokens. A token is a small unit of text, such as a word or part of a word. When generating a response, the model uses the context of the previously generated tokens to calculate the probability of what token should come next. It then selects a token based on these probabilities and repeats the process to generate a complete response.
+
+- Because an LLM generates code by predicting likely token sequences based on patterns learned during training, the code may look realistic and follow common programming conventions. However, probability does not guarantee correctness. The generated code may contain logical errors, bugs, or incorrect assumptions, even if it appears reasonable. Therefore, LLM-generated code should be reviewed and tested rather than automatically assumed to be correct.
+
 2. What is a token, and why do token counts matter when working with an LLM?
+- A token is a unit of text that an LLM processes when reading or generating information. A token can be a whole word, part of a word, a character, or punctuation. Token counts matter because LLMs have limits on how many tokens they can process and generate at one time. These limits are known as context window limits. If a conversation or input exceeds the model's token limit, some information may need to be removed or shortened. Token counts also matter because they can affect the cost and processing time of using an LLM, especially when working with large prompts or generating lengthy responses.
+
+
 3. Why can the same prompt produce different outputs from an LLM?
 4. Why do LLMs hallucinate, and what does that mean for code they generate?
 5. How does the context window limit what a model can take into account?
