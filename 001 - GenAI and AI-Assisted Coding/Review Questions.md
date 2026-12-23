@@ -4,50 +4,122 @@ Use these questions while you read the notes. Each one points at something worth
 
 ## Topic 001 - Prompt Engineering for Developers
 
-1. How does an LLM generate text, and why does that make its code plausible rather than guaranteed correct?
-- An LLM generates text using a probabilistic process called next-token prediction. It is trained on large amounts of text and code, allowing it to learn patterns and relationships between tokens. A token is a small unit of text, such as a word or part of a word. When generating a response, the model uses the context of the previously generated tokens to calculate the probability of what token should come next. It then selects a token based on these probabilities and repeats the process to generate a complete response.
+### 1. How does an LLM generate text, and why does that make its code plausible rather than guaranteed correct?
 
+- An LLM generates text using a probabilistic process called next-token prediction. It is trained on large amounts of text and code, allowing it to learn patterns and relationships between tokens. A token is a small unit of text, such as a word or part of a word. When generating a response, the model uses the context of the previously generated tokens to calculate the probability of what token should come next. It then selects a token based on these probabilities and repeats the process to generate a complete response.
 - Because an LLM generates code by predicting likely token sequences based on patterns learned during training, the code may look realistic and follow common programming conventions. However, probability does not guarantee correctness. The generated code may contain logical errors, bugs, or incorrect assumptions, even if it appears reasonable. Therefore, LLM-generated code should be reviewed and tested rather than automatically assumed to be correct.
 
-2. What is a token, and why do token counts matter when working with an LLM?
+
 - A token is a unit of text that an LLM processes when reading or generating information. A token can be a whole word, part of a word, a character, or punctuation. Token counts matter because LLMs have limits on how many tokens they can process and generate at one time. These limits are known as context window limits. If a conversation or input exceeds the model's token limit, some information may need to be removed or shortened. Token counts also matter because they can affect the cost and processing time of using an LLM, especially when working with large prompts or generating lengthy responses.
 
+### 3. Why can the same prompt produce different outputs from an LLM?
 
-3. Why can the same prompt produce different outputs from an LLM?
-4. Why do LLMs hallucinate, and what does that mean for code they generate?
-5. How does the context window limit what a model can take into account?
-6. Why does giving context, constraints and an expected output format improve a prompt?
-7. Why is prompting usually an iterative process rather than a single attempt?
+- The same prompt can produce different outputs because LLMs generate responses using probabilities rather than following a fixed set of instructions. When generating text, the model calculates the probability of different possible next tokens and selects one based on those probabilities. Depending on the model's settings, such as temperature, the selection process can introduce randomness. This means that even when given the exact same prompt, the model may generate different responses. The responses may communicate the same idea but use different wording, structure, or approaches.
+
+### 4. Why do LLMs hallucinate, and what does that mean for code they generate?
+
+- LLMs hallucinate because they generate responses by predicting likely sequences of tokens based on patterns learned during training rather than verifying that every piece of information is factually correct. This can cause an LLM to produce information that sounds convincing but is actually incorrect or made up. When generating code, hallucinations can result in nonexistent libraries, functions, or incorrect syntax. The code may appear reasonable but fail when executed or produce unexpected results. This is why LLM-generated code should always be reviewed and tested.
+
+### 5. How does the context window limit what a model can take into account?
+
+- A context window is the maximum amount of text, measured in tokens, that an LLM can process at one time. It determines how much information the model can consider when generating a response, including the user's prompt, previous conversation, and other provided information. If the conversation or input exceeds the context window, some earlier information may be left out or truncated. As a result, the model may lose access to earlier instructions, requirements, or details, which can affect the accuracy and relevance of its response.
+
+### 6. Why does giving context, constraints and an expected output format improve a prompt?
+
+- Providing context, constraints, and an expected output format helps an LLM better understand what the user wants. Context gives the model relevant background information, while constraints establish boundaries or requirements that the response should follow. An expected output format tells the model how to organize and present its answer. Together, these details reduce ambiguity and help the model generate responses that are more relevant, consistent, and aligned with the user's expectations.
+
+### 7. Why is prompting usually an iterative process rather than a single attempt?
+
+- Prompting is usually an iterative process because the first response generated by an LLM may not fully meet the user's expectations or requirements. Users can review the response, identify missing information or mistakes, and refine their prompts to improve the results. This process involves providing additional context, clarifying instructions, or adjusting constraints based on the previous output. By repeating this process, users can guide the LLM toward a more accurate, relevant, and useful response.
 
 ## Topic 002 - Prompting Techniques
 
-8. How does few-shot prompting differ from zero-shot prompting, and when is it worth the extra tokens?
-9. What makes a good set of few-shot examples?
-10. Why can asking a model to reason step by step improve its answer?
-11. What are the costs and limits of chain-of-thought prompting?
-12. How do you decide which prompting technique fits a task?
+### 8. How does few-shot prompting differ from zero-shot prompting, and when is it worth the extra tokens?
+
+- Zero-shot prompting is when a user gives an LLM an instruction without providing any examples of the expected output. Few-shot prompting, on the other hand, provides the model with a small number of examples to demonstrate the desired response or behavior. Few-shot prompting is worth the extra tokens when a task requires a specific format, style, structure, or pattern that may be difficult to communicate through instructions alone. The examples help the model understand what is expected and produce more consistent results.
+
+### 9. What makes a good set of few-shot examples?
+
+- A good set of few-shot examples should be clear, relevant, accurate, and representative of the task. The examples should demonstrate the expected input and output while covering different situations the model may encounter. They should also be consistent with one another so the model does not receive conflicting instructions. Good examples help the LLM recognize patterns and understand what a successful response should look like.
+
+### 10. Why can asking a model to reason step by step improve its answer?
+
+- Asking an LLM to work through a problem step by step can improve its answer because it encourages the model to break a complex task into smaller, more manageable parts. This can help the model consider important details, follow a logical process, and reduce the chance of overlooking requirements. For example, when generating code, asking the model to identify the requirements, consider possible solutions, and then produce the code can lead to a more structured result. However, reasoning through steps does not guarantee that the final answer will be correct.
+
+### 11. What are the costs and limits of chain-of-thought prompting?
+
+- Chain-of-thought prompting encourages an LLM to work through a problem in multiple steps before producing an answer. However, this approach can increase token usage, response time, and computational costs because the model generates more content. It also does not guarantee correctness, since the model can make mistakes during its reasoning process or reach an incorrect conclusion. Additionally, lengthy reasoning can introduce unnecessary information and make the response harder to review. Therefore, chain-of-thought prompting is most useful for tasks that involve complex reasoning rather than simple questions.
+
+### 12. How do you decide which prompting technique fits a task?
+
+- The prompting technique should be chosen based on the complexity of the task and the type of output required. Zero-shot prompting is usually sufficient for simple tasks with clear instructions. Few-shot prompting is useful when the model needs examples to understand a specific format, style, or expected behavior. Step-by-step prompting can be helpful for more complex tasks that require multiple stages of reasoning. The goal is to choose the simplest prompting technique that produces a reliable result without unnecessarily increasing token usage or complexity.
 
 ## Topic 003 - Reviewing AI-Generated Code
 
-13. Why must AI-generated code be reviewed as carefully as code from a person?
-14. What kinds of defects are common in AI-generated code, and why do they occur?
-15. How can a reviewer confirm that the APIs used in generated code exist and behave as assumed?
-16. Why does AI-generated code often use outdated libraries or patterns?
-17. Why can AI-generated code introduce security flaws, and what should a reviewer look for?
-18. How do tests help verify AI-generated code, and what can they miss?
+### 13. Why must AI-generated code be reviewed as carefully as code from a person?
+
+- AI-generated code must be reviewed as carefully as human-written code because an LLM can produce code that looks correct but contains bugs, logical errors, or security vulnerabilities. Although AI tools can generate code quickly, they do not guarantee that the code meets the project's requirements or follows best practices. A developer must review the generated code to ensure it works as expected, is secure, maintainable, and consistent with the existing codebase. Ultimately, AI-generated code should be treated as a starting point rather than automatically trusted.
+
+### 14. What kinds of defects are common in AI-generated code, and why do they occur?
+
+- Common defects in AI-generated code include syntax errors, incorrect logic, missing error handling, duplicated code, outdated functions, and incorrect assumptions about how APIs work. These defects occur because LLMs generate code by predicting likely patterns based on their training data rather than actually verifying that every part of the code works. As a result, the generated code may look reasonable while containing mistakes that only become apparent during testing or execution.
+
+### 15. How can a reviewer confirm that the APIs used in generated code exist and behave as assumed?
+
+- A reviewer can confirm that APIs exist and behave as expected by checking the official documentation for the library, framework, or programming language being used. They can also inspect the installed package, verify the correct function names and parameters, and check whether the API is compatible with the project's version. Running small tests or examples can help confirm that the API behaves as expected. This is important because an LLM may generate code using nonexistent functions, incorrect parameters, or outdated API behavior.
+
+### 16. Why does AI-generated code often use outdated libraries or patterns?
+
+- AI-generated code may use outdated libraries or programming patterns because its training data can contain older versions of documentation, code examples, and programming practices. As a result, the model may generate code based on patterns that were common in the past but are no longer recommended or supported. Additionally, the model may not automatically know about recent library updates or changes. Developers should verify that the generated code uses current, supported dependencies and follows modern development practices.
+
+### 17. Why can AI-generated code introduce security flaws, and what should a reviewer look for?
+
+- AI-generated code can introduce security flaws because the model may reproduce insecure coding patterns found in its training data or fail to account for security requirements that were not included in the prompt. A reviewer should look for issues such as hardcoded credentials, improper input validation, insecure authentication, insufficient authorization checks, unsafe handling of user input, and exposure of sensitive information. Developers should also check how the code handles errors and interacts with external systems. Security testing and code review are important to ensure that the generated code does not introduce vulnerabilities.
+
+### 18. How do tests help verify AI-generated code, and what can they miss?
+
+- Tests help verify AI-generated code by checking whether the code behaves as expected under different conditions. Unit tests can verify individual functions, integration tests can check how different components interact, and end-to-end tests can verify complete workflows. These tests help identify bugs, incorrect logic, and unexpected behavior. However, tests can only verify the scenarios they cover. They may miss edge cases, security vulnerabilities, performance problems, or incorrect assumptions if those situations are not included in the tests. Therefore, testing should be combined with manual code review.
 
 ## Topic 004 - Refactoring AI-Generated Code
 
-19. Why should tests be in place before refactoring AI-generated code?
-20. Why should AI-generated code be refactored in small steps rather than all at once?
-21. Why does AI-generated code often drift from a codebase's existing conventions?
-22. Why is code that works not necessarily readable enough to merge?
-23. Why does AI-generated code often contain duplication, and why does that matter for maintenance?
+### 19. Why should tests be in place before refactoring AI-generated code?
+
+- Tests should be in place before refactoring AI-generated code because they provide a way to verify that the code continues to behave as expected after changes are made. Refactoring involves improving the structure, readability, or organization of code without changing its intended behavior. Without tests, it becomes difficult to identify whether a refactoring change has accidentally introduced new bugs or broken existing functionality. Tests provide confidence that the code still works correctly throughout the refactoring process.
+
+### 20. Why should AI-generated code be refactored in small steps rather than all at once?
+
+- AI-generated code should be refactored in small steps because making too many changes at once makes it harder to identify the source of errors when something breaks. Small changes are easier to review, test, and understand. This also makes it easier to isolate problems and reverse individual changes if necessary. By refactoring gradually and running tests after each step, developers can reduce the risk of introducing bugs while improving the code's structure and maintainability.
+
+### 21. Why does AI-generated code often drift from a codebase's existing conventions?
+
+- AI-generated code can drift from a codebase's existing conventions because the LLM may not have enough context about the project's architecture, naming conventions, formatting rules, or design patterns. It may generate code based on general programming practices rather than the specific standards used by the project. This can result in inconsistent naming, different coding styles, unnecessary dependencies, or duplicated functionality. Providing the model with relevant examples and project guidelines can help reduce this problem, but developers should still review the code for consistency.
+
+### 22. Why is code that works not necessarily readable enough to merge?
+
+- Code that works is not necessarily ready to merge because successful execution does not automatically mean the code is understandable, maintainable, or consistent with the project. Code may contain unclear variable names, unnecessary complexity, duplicated logic, or poor organization while still producing the correct result. Before merging, developers should ensure that the code is easy for other team members to understand, maintain, debug, and extend. Readability is important because software is frequently updated and maintained by different developers over time.
+
+### 23. Why does AI-generated code often contain duplication, and why does that matter for maintenance?
+
+- AI-generated code may contain duplication because the model generates code based on the immediate instructions and context provided rather than always understanding the full structure of the existing codebase. It may recreate functions or logic that already exist instead of reusing existing components. Duplicated code makes maintenance more difficult because the same logic may need to be updated in multiple places. If one copy is changed but another is not, inconsistencies and bugs can occur. Refactoring duplicated logic into reusable functions or components can make the code easier to maintain.
 
 ## Topic 005 - Human-in-the-Loop
 
-24. What is human-in-the-loop, and why does it matter more as AI tools act more autonomously?
-25. How do levels of autonomy, from suggesting code to acting on their own, change the role of the developer?
-26. Where in a development workflow should a human approve AI output, and why there?
-27. When should a developer stop and intervene in an AI-assisted task rather than keep prompting?
-28. Who is accountable for code an AI tool produced?
+### 24. What is human-in-the-loop, and why does it matter more as AI tools act more autonomously?
+
+- Human-in-the-loop is an approach where humans remain involved in reviewing, guiding, and approving decisions or actions made by AI systems. It matters because AI tools are becoming more capable of performing tasks independently, such as writing code, modifying files, running tests, and interacting with development environments. As AI becomes more autonomous, the possibility of mistakes or unintended actions increases. Human oversight helps ensure that AI-generated work meets requirements, follows security standards, and does not introduce unwanted changes.
+
+### 25. How do levels of autonomy, from suggesting code to acting on their own, change the role of the developer?
+
+- As AI tools become more autonomous, the developer's role shifts from directly writing every line of code toward guiding, supervising, and validating the work performed by AI. For example, when an AI only suggests code, the developer decides whether to use or modify the suggestion. When an AI can edit files or run tests, the developer must review the changes and verify the results. When an AI can independently perform multiple development tasks, the developer must also establish boundaries, monitor its actions, and approve important decisions. Regardless of the level of autonomy, the developer remains responsible for ensuring the final result is correct and safe.
+
+### 26. Where in a development workflow should a human approve AI output, and why there?
+
+- Human approval should take place at important stages of the development workflow, especially before AI-generated code is integrated into the main codebase or deployed to production. Developers should review the requirements and proposed approach, inspect generated code, evaluate test results, and verify security and functionality before approving changes. Human approval is particularly important before actions that are difficult to reverse or could affect users, systems, or sensitive information. These checkpoints help catch mistakes before they become more costly or harmful.
+
+### 27. When should a developer stop and intervene in an AI-assisted task rather than keep prompting?
+
+- A developer should stop and intervene when the AI repeatedly produces incorrect results, misunderstands requirements, makes changes outside the intended scope, or introduces potential security or reliability issues. Continuing to prompt the model may not solve the underlying problem and could result in additional incorrect changes. Developers should also intervene when the task requires important decisions involving system architecture, sensitive data, security, or business requirements that the AI cannot reliably determine on its own. At that point, the developer should investigate the issue, clarify the requirements, or take direct control of the task.
+
+### 28. Who is accountable for code an AI tool produced?
+
+- The human developer and organization responsible for delivering the software remain accountable for AI-generated code. Although an AI tool may produce the code, it does not take responsibility for the consequences of using it. Developers are responsible for reviewing, testing, and validating the code before it is accepted into a project. Organizations are also responsible for establishing appropriate policies, security standards, and review processes for AI-assisted development. AI should be treated as a development tool that assists humans, not as a replacement for human accountability.
